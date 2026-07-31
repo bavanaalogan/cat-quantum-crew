@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --cat-yellow: #FFCD00;
+    --cat-yellow-dark: #D4A800;
+    --cat-black: #111111;
+    --cat-charcoal: #1E1E1E;
+    --cat-gray: #2B2B2B;
+  }
+}
+
+.font-heading {
+  font-family: 'Barlow Condensed', sans-serif;
+  letter-spacing: 0.03em;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Custom Caterpillar Striped Hazard Bar */
+.hazard-stripe {
+  background: repeating-linear-gradient(
+    -45deg,
+    #FFCD00,
+    #FFCD00 12px,
+    #111111 12px,
+    #111111 24px
+  );
+}
+
+.hazard-border {
+  border-image: repeating-linear-gradient(
+    -45deg,
+    #FFCD00,
+    #FFCD00 10px,
+    #111111 10px,
+    #111111 20px
+  ) 10;
+}
+
+/* Custom html5-qrcode scanner video fix */
+#qr-reader {
+  border: none !important;
+  width: 100% !important;
+}
+
+#qr-reader video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 0.75rem !important;
+}
+
+#qr-reader__dashboard {
+  padding: 10px !important;
+  background-color: transparent !important;
+}
+
+#qr-reader__status_span {
+  font-size: 0.85rem !important;
+  color: #9CA3AF !important;
+}
+
+/* Radar pulse scanner line */
+@keyframes scan-line {
+  0% { top: 0%; opacity: 0.8; }
+  50% { opacity: 1; }
+  100% { top: 100%; opacity: 0.8; }
+}
+
+.animate-scan {
+  animation: scan-line 2.5s ease-in-out infinite alternate;
+}
