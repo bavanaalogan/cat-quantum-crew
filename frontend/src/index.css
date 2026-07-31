@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cat-yellow: #ffcd11;
+  --color-cat-yellow-dark: #e6b800;
+  --color-cat-black: #000000;
+  --color-cat-grey-950: #1a1a19;
+  --color-cat-grey-900: #212120;
+  --color-cat-grey-800: #2c2c2a;
+  --color-cat-grey-700: #3f3f3c;
+  --color-cat-grey-200: #e5e5e5;
+  --color-cat-grey-100: #ffffff;
+
+  /* validated categorical (dark steps) + status palettes — see the
+     dataviz skill's references/palette.md. Reused verbatim rather than
+     inventing new hexes, so the CVD/contrast guarantees already proven
+     for the dark chart surface carry over unchanged. */
+  --color-viz-blue: #3987e5;
+  --color-viz-orange: #d95926;
+  --color-viz-aqua: #199e70;
+  --color-viz-yellow: #c98500;
+  --color-viz-magenta: #d55181;
+  --color-viz-green: #008300;
+  --color-viz-violet: #9085e9;
+  --color-viz-red: #e66767;
+
+  --color-status-good: #0ca30c;
+  --color-status-warning: #fab219;
+  --color-status-serious: #ec835a;
+  --color-status-critical: #d03b3b;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--color-cat-grey-950);
+  color: var(--color-cat-grey-100);
+}
