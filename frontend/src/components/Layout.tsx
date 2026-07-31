@@ -1,10 +1,12 @@
 import { NavLink, Outlet } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useDashboardKpis, useMyEquipment } from '../api/hooks'
+import { Chatbot } from './Chatbot'
 
 const managerLinks = [
   { to: '/manager/dashboard', label: 'Fleet Overview' },
   { to: '/manager/assets', label: 'Asset Summary' },
+  { to: '/manager/custody', label: 'Asset Check-In / Check-Out' },
   { to: '/manager/usage', label: 'Usage & Utilization' },
   { to: '/manager/forecast', label: 'Forecast & Anomalies' },
   { to: '/manager/dss', label: 'Decision Support' },
@@ -86,6 +88,7 @@ export function Layout() {
         <footer className="border-t border-cat-grey-800 px-6 py-3 text-center text-[11px] text-cat-grey-200/40">
           Independent hackathon project — not affiliated with or endorsed by Caterpillar Inc.
         </footer>
+        <Chatbot />
       </div>
     </div>
   )

@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
 from app.routers import (
-    alerts, auth, dashboard, dss, equipment, forecasts, ml, operators,
+    alerts, auth, chat, dashboard, dss, equipment, forecasts, ml, operators,
     rentals, sites, telemetry, usage, waitlist,
 )
 
@@ -33,6 +33,7 @@ app.include_router(rentals.router)
 app.include_router(telemetry.router)
 app.include_router(usage.router)
 app.include_router(alerts.router)
+app.include_router(chat.router)
 app.include_router(forecasts.router)
 app.include_router(dss.router)
 app.include_router(dashboard.router)

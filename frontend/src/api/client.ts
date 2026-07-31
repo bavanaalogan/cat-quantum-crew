@@ -6,6 +6,15 @@ export const api = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000',
 })
 
+export interface ChatResponse {
+  answer: string
+  page: string
+}
+
+export function askChatbot(message: string, page: string, path: string) {
+  return api.post<ChatResponse>('/api/chat', { message, page, path })
+}
+
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem(TOKEN_KEY)
   if (token) {
